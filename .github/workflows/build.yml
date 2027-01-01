@@ -1,0 +1,25 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+      - name: Build
+        run: |
+          if [ -f NovaPerformance-source.zip ]; then unzip -oq NovaPerformance-source.zip; fi
+          dir=$(dirname "$(find . -name build.gradle.kts -print -quit)")
+          gradle -p "$dir" build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaPerformance
+          path: '**/build/libs/*.jar'
+
+ 
