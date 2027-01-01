@@ -1,0 +1,74 @@
+# NOVA Performance Engine. Apply changes with /nova reload.
+
+# Logs one line of metrics every sample. Leave off in normal use.
+debug: false
+
+monitoring:
+  # How often load, memory and cleanup rules are checked.
+  sample-seconds: 5
+
+# These only add warnings to /nova status. Nothing is removed because of them.
+warnings:
+  entities: 800
+  dropped-items: 250
+  projectiles: 300
+  heap-percent: 85
+
+cleanup:
+  # Most entities removed per type in one pass, to avoid a removal spike.
+  max-removals-per-pass: 100
+
+arrows:
+  # Removes arrows that are stuck in a block AND cannot be picked up in survival
+  # (for example Infinity arrows). Flying arrows, pickable arrows and tridents stay.
+  cleanup: true
+  # Age counted from launch.
+  max-age-seconds: 20
+  # Used while the load level is ELEVATED or CRITICAL.
+  max-age-under-load-seconds: 10
+
+items:
+  # OFF by default. Stack merging is left to Paper (spigot.yml merge-radius).
+  cleanup: false
+  # Removal starts only above this many dropped items.
+  limit: 200
+  min-age-seconds: 60
+  # Only these materials can ever be removed, and only without custom metadata
+  # (name, lore, enchantments, damage and so on). Empty means nothing is removed.
+  removable-materials: []
+  # removable-materials: [COBBLESTONE, DIRT, ROTTEN_FLESH]
+
+arena:
+  # Keeps the arena chunks loaded. Set the world and corners first.
+  keep-loaded: false
+  world: world
+  # Block coordinates of two opposite corners. Limit: 625 chunks.
+  min-x: -64
+  min-z: -64
+  max-x: 64
+  max-z: 64
+  # false: skip ungenerated chunks and warn. true: generate them (causes load).
+  generate-missing-chunks: false
+
+adaptive:
+  # Tracks the load level from the 10-second average MSPT.
+  enabled: true
+  # A level is entered at the "enter" value and left only at the lower "exit" value.
+  elevated-enter-mspt: 40
+  elevated-exit-mspt: 34
+  critical-enter-mspt: 48
+  critical-exit-mspt: 42
+  # Consecutive samples needed before moving up or down one level.
+  raise-after-samples: 3
+  lower-after-samples: 6
+  min-seconds-between-changes: 30
+  # OFF by default because it changes what players see and which areas tick.
+  # Lowers distances in arena.world under load; restores them afterwards.
+  # Keep simulation distance large enough to cover your longest bow shot.
+  adjust-distances: false
+  elevated:
+    view-distance: 7
+    simulation-distance: 6
+  critical:
+    view-distance: 6
+    simulation-distance: 5

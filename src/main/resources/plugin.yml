@@ -1,0 +1,24 @@
+name: NovaPerformance
+version: '1.0.0'
+main: dev.nova.perf.NovaPlugin
+api-version: '1.21.11'
+description: Monitoring and conservative optimizations for an FFA arena
+commands:
+  nova:
+    description: NOVA performance commands
+    usage: /nova <status|diagnose|profile|optimize|reload>
+permissions:
+  nova.admin:
+    description: All NOVA commands
+    default: op
+    children:
+      nova.status: true
+      nova.diagnose: true
+      nova.profile: true
+      nova.optimize: true
+      nova.reload: true
+  nova.status: { default: op }
+  nova.diagnose: { default: op }
+  nova.profile: { default: op }
+  nova.optimize: { default: op }
+  nova.reload: { default: op }
